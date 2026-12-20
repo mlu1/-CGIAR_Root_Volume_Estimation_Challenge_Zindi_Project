@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+  <rect width="1400" height="760" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <text x="40" y="48" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#202020">CGIAR root-volume prediction pipeline</text>
+  <line x1="40" y1="68" x2="1360" y2="68" stroke="#777777" stroke-width="1"/>
+
+  <g font-family="Arial, Helvetica, sans-serif" fill="#202020">
+    <rect x="40" y="110" width="230" height="150" fill="#fafafa" stroke="#777777" stroke-width="1.5"/>
+    <text x="155" y="142" text-anchor="middle" font-size="17" font-weight="bold">Radar images</text>
+    <text x="155" y="174" text-anchor="middle" font-size="14">81 depth layers</text>
+    <rect x="90" y="195" width="130" height="46" fill="#ffffff" stroke="#777777"/>
+    <text x="155" y="223" text-anchor="middle" font-size="13">7 plants per scan</text>
+
+    <line x1="270" y1="185" x2="330" y2="185" stroke="#555555" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="330" y="110" width="230" height="150" fill="#fafafa" stroke="#777777" stroke-width="1.5"/>
+    <text x="445" y="142" text-anchor="middle" font-size="17" font-weight="bold">YOLO segmentation</text>
+    <text x="445" y="174" text-anchor="middle" font-size="14">Plant boundaries</text>
+    <text x="445" y="214" text-anchor="middle" font-size="13">Masks split the scan</text>
+    <text x="445" y="238" text-anchor="middle" font-size="13">into plant segments</text>
+
+    <line x1="560" y1="185" x2="620" y2="185" stroke="#555555" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="620" y="110" width="230" height="150" fill="#fafafa" stroke="#777777" stroke-width="1.5"/>
+    <text x="735" y="142" text-anchor="middle" font-size="17" font-weight="bold">Image preparation</text>
+    <text x="735" y="174" text-anchor="middle" font-size="14">Stack depth slices</text>
+    <text x="735" y="214" text-anchor="middle" font-size="13">Add YOLO masks</text>
+    <text x="735" y="238" text-anchor="middle" font-size="13">Add opposing plant</text>
+
+    <line x1="850" y1="185" x2="910" y2="185" stroke="#555555" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="910" y="110" width="230" height="150" fill="#fafafa" stroke="#777777" stroke-width="1.5"/>
+    <text x="1025" y="142" text-anchor="middle" font-size="17" font-weight="bold">pytorch-timm</text>
+    <text x="1025" y="174" text-anchor="middle" font-size="14">Image encoder</text>
+    <text x="1025" y="214" text-anchor="middle" font-size="13">Produces embedding</text>
+    <text x="1025" y="238" text-anchor="middle" font-size="13">from prepared image</text>
+
+    <line x1="1140" y1="185" x2="1200" y2="185" stroke="#555555" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="1200" y="110" width="160" height="150" fill="#fafafa" stroke="#777777" stroke-width="1.5"/>
+    <text x="1280" y="142" text-anchor="middle" font-size="17" font-weight="bold">Tabular data</text>
+    <text x="1280" y="174" text-anchor="middle" font-size="13">End - Start</text>
+    <text x="1280" y="202" text-anchor="middle" font-size="13">Genotype</text>
+    <text x="1280" y="230" text-anchor="middle" font-size="13">Stage</text>
+
+    <line x1="1025" y1="260" x2="1025" y2="315" stroke="#555555" stroke-width="2"/>
+    <line x1="1280" y1="260" x2="1280" y2="315" stroke="#555555" stroke-width="2"/>
+    <line x1="1025" y1="315" x2="1280" y2="315" stroke="#555555" stroke-width="2"/>
+    <line x1="1152" y1="315" x2="1152" y2="350" stroke="#555555" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="1000" y="350" width="304" height="120" fill="#fafafa" stroke="#777777" stroke-width="1.5"/>
+    <text x="1152" y="382" text-anchor="middle" font-size="17" font-weight="bold">Concatenate features</text>
+    <text x="1152" y="414" text-anchor="middle" font-size="13">Image embeddings</text>
+    <text x="1152" y="438" text-anchor="middle" font-size="13">+ tabular values</text>
+
+    <line x1="1000" y1="410" x2="950" y2="410" stroke="#555555" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="620" y="350" width="330" height="120" fill="#fafafa" stroke="#777777" stroke-width="1.5"/>
+    <text x="785" y="382" text-anchor="middle" font-size="17" font-weight="bold">Regression models</text>
+    <text x="785" y="414" text-anchor="middle" font-size="14">SVR · LightGBM · CatBoost · NN</text>
+    <text x="785" y="438" text-anchor="middle" font-size="13">Choose the best validation result</text>
+
+    <line x1="620" y1="410" x2="560" y2="410" stroke="#555555" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="330" y="350" width="230" height="120" fill="#fafafa" stroke="#777777" stroke-width="1.5"/>
+    <text x="445" y="382" text-anchor="middle" font-size="17" font-weight="bold">Cross-validation</text>
+    <text x="445" y="414" text-anchor="middle" font-size="13">StratifiedGroupKFold</text>
+    <text x="445" y="438" text-anchor="middle" font-size="13">Grouped by FolderName</text>
+
+    <line x1="785" y1="470" x2="785" y2="530" stroke="#555555" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="620" y="530" width="330" height="150" fill="#fafafa" stroke="#777777" stroke-width="1.5"/>
+    <text x="785" y="562" text-anchor="middle" font-size="17" font-weight="bold">Post-processing</text>
+    <text x="785" y="594" text-anchor="middle" font-size="13">Average predictions for each</text>
+    <text x="785" y="618" text-anchor="middle" font-size="13">opposing plant pair</text>
+    <line x1="705" y1="650" x2="865" y2="650" stroke="#777777"/>
+
+    <line x1="950" y1="605" x2="1000" y2="605" stroke="#555555" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="1000" y="530" width="304" height="150" fill="#fafafa" stroke="#777777" stroke-width="1.5"/>
+    <text x="1152" y="562" text-anchor="middle" font-size="17" font-weight="bold">Root volume prediction</text>
+    <text x="1152" y="620" text-anchor="middle" font-size="32" fill="#555555">RMSE</text>
+  </g>
+</svg>
